@@ -94,16 +94,32 @@ MacBook 2 (8 GB RAM)
 More screenshots documenting our Wazuh configuration, SSH authentication monitoring, file integrity monitoring, Wireshark packet analysis, and network testing are available in the [screenshots folder](screenshots/).
 
 ## Key Findings & Lessons Learned
+## Key Findings & Lessons Learned
 
-- Learned how to deploy a SIEM across two physical machines on separate networks.
-- Configured network access rules and tested which connections were allowed or blocked.
-- Investigated failed SSH login attempts using Wazuh and MITRE ATT&CK.
-- Detected file tampering in real time and verified file recovery using SHA-256.
-- Captured 442 network packets with zero kernel drops and analyzed them using Wireshark.
-- Examined TCP handshakes and TLS 1.3 encrypted communication.
-- Troubleshot agent enrollment, network connectivity, and Linux configuration issues.
+### 1. SSH Authentication Monitoring
 
-All suspicious activity was intentionally simulated within our own lab environment.
+We simulated failed SSH login attempts and investigated five authentication-failure findings in Wazuh. This helped us understand how security analysts identify suspicious login activity and use MITRE ATT&CK to classify potential threats.
+
+### 2. File Integrity Monitoring & Recovery
+
+We configured real-time file monitoring and tested how Wazuh detects file creation, modification, and deletion. After restoring a deleted test file, we compared its SHA-256 hash with the original to verify that its contents were restored correctly.
+
+### 3. Wireshark Packet Analysis
+
+We analyzed 442 captured packets in Wireshark, examined TCP handshakes, and identified TLS 1.3 encryption using AES-256-GCM. This helped us understand how devices establish secure connections and protect data in transit.
+
+### 4. tcpdump Network Monitoring
+
+We captured network traffic directly from the Ubuntu terminal using tcpdump and transferred the capture to macOS using SCP. This gave us experience collecting and analyzing network traffic without relying entirely on graphical tools.
+
+### 5. SIEM and Endpoint Monitoring
+
+We learned how a SIEM collects and analyzes security logs from remote devices. Connecting two virtual machines across separate networks allowed us to understand how centralized security monitoring works.
+
+### 6. Secure Networking & Troubleshooting
+
+We configured Tailscale access controls to restrict unnecessary connections between our machines. We also worked through agent enrollment, network connectivity, and Linux configuration issues during the deployment.
+
 
 
 ## Contributors
