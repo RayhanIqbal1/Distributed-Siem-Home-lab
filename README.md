@@ -95,20 +95,15 @@ More screenshots documenting our Wazuh configuration, SSH authentication monitor
 
 ## Key Findings & Lessons Learned
 
-### 1. SSH Authentication Monitoring
-We learned how to track SSH login attempts using Wazuh. By reviewing the logs, we saw how successful and failed login attempts can help identify suspicious activity.
+- Learned how to deploy a SIEM across two physical machines on separate networks.
+- Configured network access rules and tested which connections were allowed or blocked.
+- Investigated failed SSH login attempts using Wazuh and MITRE ATT&CK.
+- Detected file tampering in real time and verified file recovery using SHA-256.
+- Captured 442 network packets with zero kernel drops and analyzed them using Wireshark.
+- Examined TCP handshakes and TLS 1.3 encrypted communication.
+- Troubleshot agent enrollment, network connectivity, and Linux configuration issues.
 
-### 2. File Integrity Monitoring
-We used Wazuh to detect when files were modified or deleted. This helped us understand how file monitoring can identify unexpected changes that could be a security concern.
-
-### 3. Wireshark Packet Analysis
-We used Wireshark to examine network traffic and understand how computers communicate. By reviewing TCP connections and encrypted traffic, we learned how network connections are established and how data is protected during communication.
-
-### 4. tcpdump Network Monitoring
-We used tcpdump to capture network traffic directly from the Ubuntu terminal. This helped us understand how to collect packets using command-line tools and examine them later in Wireshark.
-
-### 5. SIEM and Endpoint Monitoring
-We learned how a SIEM collects and organizes security logs from other devices. By connecting our Ubuntu machines through Tailscale,
+All suspicious activity was intentionally simulated within our own lab environment.
 
 
 ## Contributors
